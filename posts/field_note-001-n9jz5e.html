@@ -1,92 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>크롤러 케어 기록, 지금 열리는 화면과 저장된 크롤은 다르다</title>
-<meta name="description" content="브라우저 화면과 구글봇 수집 데이터의 차이를 짚어내고, 검색봇 정밀 검진 시 필요한 전후 관측 항목과 상태 기록 매뉴얼을 다룹니다.">
- <link rel="canonical" href="https://nurse-kyujin.online/posts/field_note-001-n9jz5e.html">
- <style>
- body { font-family: sans-serif; line-height: 1.8; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; }
- h1 { font-family: serif; color: #111; margin-bottom: 0.5em; }
- h2 { font-size: 1.4em; margin: 1.5em 0 0.5em; color: #222; }
- h3 { font-size: 1.15em; margin: 1.2em 0 0.4em; color: #444; }
- p { margin: 0 0 1em; }
- a { color: #3182ce; text-decoration: none; }
- a:hover { text-decoration: underline; }
- </style>
-<style id="p3-reader-repair-style">[data-p3-reader-repair]{overflow-wrap:anywhere}[data-p3-reader-repair] .reader-table-scroll{max-width:100%;overflow-x:auto;margin:20px 0}[data-p3-reader-repair] table{border-collapse:collapse;width:100%;min-width:500px}[data-p3-reader-repair] td,[data-p3-reader-repair] th{border:1px solid #64748b;padding:10px;text-align:left;vertical-align:top}[data-p3-reader-repair] .reader-summary{border-left:3px solid #64748b;padding-left:12px}[data-p3-reader-repair] details{margin:24px 0}[data-p3-reader-repair] img{max-width:100%;height:auto}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://nurse-kyujin.online/posts/field_note-001-n9jz5e.html","name":"크롤러 케어 기록, 지금 열리는 화면과 저장된 크롤은 다르다","description":"브라우저 화면과 구글봇 수집 데이터의 차이를 짚어내고, 검색봇 정밀 검진 시 필요한 전후 관측 항목과 상태 기록 매뉴얼을 다룹니다.","dateModified":"2026-10-09T14:11:32.622Z"}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>크롤러 케어 | 배포한 페이지의 마지막 크롤과 색인 확인</title>
+  <meta name="description" content="Search Console에서 배포한 페이지를 검사하고, 공개 응답과 마지막 크롤, 정본, 요청 접수 및 실제 색인을 기록하는 순서입니다.">
+  <link rel="canonical" href="https://nurse-kyujin.online/posts/field_note-001-n9jz5e.html">
   <meta property="og:url" content="https://nurse-kyujin.online/posts/field_note-001-n9jz5e.html">
 <style data-post-index-reader-style="true">
-div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; padding:12px 20px; text-align:right; }
-div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; color:inherit; text-decoration:none; }
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
 nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
 nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
-</style>  <meta property="og:title" content="크롤러 케어 기록, 지금 열리는 화면과 저장된 크롤은 다르다">
-  <meta property="og:description" content="브라우저 화면과 구글봇 수집 데이터의 차이를 짚어내고, 검색봇 정밀 검진 시 필요한 전후 관측 항목과 상태 기록 매뉴얼을 다룹니다.">
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>  <meta property="og:title" content="크롤러 케어 | 배포한 페이지의 마지막 크롤과 색인 확인">
+  <meta property="og:description" content="Search Console에서 배포한 페이지를 검사하고, 공개 응답과 마지막 크롤, 정본, 요청 접수 및 실제 색인을 기록하는 순서입니다.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nurse-kyujin.online/assets/interior__about__osaka-nurse__1024x1024__df2f4d084f6ba534.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
- <header>
- <a href="../posts.html">← 목록으로 돌아가기</a>
- </header>
- <main>
+  <header><nav aria-label="사이트 메뉴"><a href="/">OSAKA NURSE</a></nav></header>
+  <main>
+    <article>
+      <h1>배포한 페이지의 마지막 크롤과 색인 확인</h1>
+      <p>글을 고쳤는데 Search Console에 예전 정본이 남아 있다면 배포 시각과 마지막 크롤부터 비교하세요. 같은 주소의 공개본, Google이 마지막으로 가져간 버전, 재검사 결과를 한 줄에 기록하면 다음 조치가 보입니다.</p>
 
-<h1>크롤러 케어 기록, 지금 열리는 화면과 저장된 크롤은 다르다</h1>
-<article data-p3-reader-repair="true"><p class="reader-summary">브라우저 화면과 구글봇 수집 데이터의 차이를 짚어내고, 검색봇 정밀 검진 시 필요한 전후 관측 항목과 상태 기록 매뉴얼을 다룹니다.</p><h2>내 모니터에 보이는 평화와 구글 창고의 시차</h2>
-<p>어차피 이 글을 끝까지 읽는다고 해서 당신 사이트의 색인 누락 문제가 마법처럼 해결되지는 않을 겁니다. 세상 일이 원래 뜻대로 안 풀리는 법이니까요. 하지만 밥벌이를 해야 하는 제 입장에서, 그리고 구글 검색창 구석진 곳에 처박혀 숨도 못 쉬는 사이트를 보며 속을 썩이고 있을 당신을 위해서 이 귀찮은 이야기를 굳이 시작해 봅니다. 당신이 크롬 브라우저를 켜고 주소를 입력했을 때 눈앞에 펼쳐지는 매끄러운 화면은, 사실 구글봇이 당신의 서버에서 긁어간 껍데기 정보와 완전히 다른 세상일 수 있습니다. '내 컴퓨터에서는 잘 보이는데 왜 구글은 모를까'라는 억울함은 애초에 이 시스템의 작동 방식을 오해한 데서 출발합니다.</p>
+      <h2>한 URL의 공개본과 Google 검사 결과를 기록합니다</h2>
+      <ol>
+        <li><strong>공개본</strong>에서 최종 도착 URL과 응답을 확인합니다. 페이지 소스의 정본 URL과, 바뀐 본문에서 실제로 보이는 문장을 기록합니다.</li>
+        <li><strong>URL 검사</strong>에 동일한 전체 주소를 입력합니다. 마지막 크롤 시각, 가져오기 결과, 사용자 선언 정본과 Google 선택 정본을 기록합니다. 보고서에 값이 비어 있으면 비어 있다고 적습니다.</li>
+        <li><strong>실제 URL 테스트</strong>에서 현재 버전을 Google이 가져갈 수 있는지 확인합니다. 저장된 검사 결과와 실제 URL 테스트를 각각 기록합니다. <a href="https://support.google.com/webmasters/answer/9012289/">Google URL 검사 안내</a></li>
+      </ol>
 
-<p>발견과 크롤, 렌더링과 색인을 같은 완료로 세면 곤란합니다. Google은 자바스크립트를 렌더링할 수 있지만, 내 브라우저와 검색 봇의 관측 시점·응답·접근 조건이 같은 것은 아닙니다. 원본 HTML의 중요한 답과 렌더링 이후의 내용을 대조하고, 현재 정상 응답이 저장된 크롤 시각 이후의 버전인지도 확인합니다. 빠른 서버도 이 시차나 실제 색인 결과까지 보장하지는 않습니다. 적절히 비유하자면, 종합병원 응급실에서 바이탈 사인을 체크하듯 매 순간 크롤러의 반응 속도와 렌더링 딜레이를 추적해야 하는 이유가 바로 여기에 있습니다.</p>
+      <h2>같은 페이지에서 바뀐 정본을 확인하는 예</h2>
+      <p>다음은 기록 예시입니다. 시각은 한 시간대로 통일합니다.</p>
+      <dl>
+        <dt>12월 4일 오전 10시 · 배포</dt>
+        <dd>글 수정. 공개 응답 200, 정본은 현재 도메인의 글 주소.</dd>
+        <dt>12월 4일 오전 10시 20분 · URL 검사</dt>
+        <dd>마지막 크롤은 12월 2일. 사용자 선언 정본은 당시 호스팅 주소로 표시됨. 실제 URL 테스트는 페이지에 접근할 수 있음.</dd>
+        <dt>다음 확인</dt>
+        <dd>공개 HTML의 정본, 사이트맵과 홈 링크가 현재 주소인지 대조합니다. 중요한 변경이면 색인 요청을 하고 접수 시각을 기록합니다. 이후 마지막 크롤이 배포 이후로 바뀌었을 때 정본과 색인 상태를 다시 읽습니다.</dd>
+      </dl>
 
-<h2>정밀 검진을 위한 비포-애프터 상태 기록 매뉴얼</h2>
-<p>아무 조치도 취하지 않고 "왜 안 되지?"라며 허공에 삽질만 하는 분들을 위해, 굳이 물어보지 않으셨을 세부 관측 항목을 표로 정리해 드립니다. 어차피 귀찮아서 안 만드실 테니, 제가 짠 양식이라도 복사해서 엑셀에 한 줄 한 줄 적어보십시오. 적어도 문제가 터졌을 때 어떤 의사에게 들고 가든 이 정도 차트는 있어야 진단이 나옵니다.</p>
-
-<div class="reader-table-scroll"><table>
-<thead>
-<tr>
-<th>구분 항목</th>
-<th>사전 관측값 (Before)</th>
-<th>사후 기록값 (After)</th>
-<th>주요 관측 포인트 및 의심 증상</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>서버 응답 속도 (TTFB)</strong></td>
-<td>같은 URL·관측 환경에서 측정한 응답 시간</td>
-<td>같은 조건의 변경 후 응답 시간</td>
-<td>봇이 페이지를 채 긁어가기도 전에 타임아웃을 내고 도망가는지 확인합니다.</td>
-</tr>
-<tr>
-<td><strong>원본 vs 렌더링 소스 길이</strong></td>
-<td>원본 HTML과 렌더링 후의 핵심 답/링크 유무</td>
-<td>동적 DOM 안정화 완료</td>
-<td>원본과 렌더링 뒤에 독자의 핵심 답이 있는지 대조하고, 실제 Google 검사 결과는 별도로 읽습니다.</td>
-</tr>
-<tr>
-<td><strong>표준화 태그 (Canonical)</strong></td>
-<td>미지정 또는 불일치</td>
-<td>의도한 대표 URL과 Google 선택 정본 대조</td>
-<td>구글이 엉뚱한 파라미터 주소를 대표 주소로 오인해 크롤 리소스를 허공에 날리는지 봅니다.</td>
-</tr>
-<tr>
-<td><strong>LCP / 레이아웃 흔들림</strong></td>
-<td>같은 조건에서 관측한 LCP/CLS</td>
-<td>변경 후 사용자 경험 측정 결과</td>
-<td>로딩과 화면 흔들림은 사용자 경험의 측정 대상입니다. 나쁜 점수만으로 봇의 렌더링 실패나 미색인 원인을 입증하지는 못합니다.</td>
-</tr>
-</tbody>
-</table></div>
-
-<h2>체념과 집착 사이에서 찾아내는 실질적 돌파구</h2>
-<p>이 지루한 작업을 직접 하다가 결국 머리를 쥐어뜯으며 포기하는 분들을 많이 봤습니다. 사실 크롤러 케어라는 건 말이 좋아 간호이지, 구글봇의 까탈스러운 비위를 맞추기 위해 서버 소스코드를 째고 꿰매는 고된 수술에 가깝습니다. 불필요한 세션 ID나 무한 루프를 도는 카테고리 필터를 정돈하고, robots.txt와 사이트맵을 최신 상태로 벼려놓는 작업은 겉으로 보기엔 티도 안 납니다. 하지만 이런 기저 질환을 치료하지 않으면 아무리 좋은 글을 써서 강제로 주입해 봤자 밑 빠진 독에 물 붓기일 뿐입니다.</p>
-
-<p>물론 65만 원짜리 레귤러 케어를 부르든, 아니면 150만 원을 얹어서 집중 치료실(ICU)에 사이트를 처박아 두든 그건 당신의 지갑 사정과 절박함에 달린 문제입니다. 직접 밤을 새우며 구글 서치콘솔의 색인 보고서를 새로고침 하든, 전문가에게 정비를 맡기든 접수 기록과 Google의 실제 수용 결과는 다른 칸에 남겨야 합니다. IndexNow 통지 자체로 Google 색인을 입증할 수는 없습니다. 다만 이것 하나만큼은 기억하십시오. 지금 당신이 모니터로 보며 만족해하는 그 화려한 웹사이트는, 구글 봇의 차가운 눈에는 단지 가독성 떨어지는 몇 줄의 텍스트 덩어리일 수도 있다는 사실을 말입니다. 더 깊은 케어 프로토콜이나 진단 방법이 궁금하다면 자세한 내용 보기를 통해 구체적인 점검 루틴을 먼저 훑어보시는 편이, 혼자 멍하니 모니터를 노려보는 것보단 훨씬 생산적일 겁니다. 어쩌면 그조차 귀찮아서 창을 닫으실지도 모르겠지만 말입니다. ← 목록으로 돌아가기를 눌러 원래 하던 일로 돌아가셔도 저는 아무 상관이 없습니다. 제 월급은 어쨌든 나오니까요.</p><section class="reader-original-links"><h2>기존 참고 경로</h2><p>개별 안내를 확인할 때 이번 날짜·인원·시간에 적용되는 답변을 별도로 확인합니다.</p><p><a href="https://pbn-builder.xyz/">자세한 내용 보기</a></p><p><a href="https://pbn-builder.xyz/">자세한 내용 보기</a></p></section></article>
-    <nav class="post-pager" aria-label="글 이동">
+      <h2>관측 결과에 따라 조치를 고릅니다</h2>
+      <ul>
+        <li><strong>실제 URL 테스트가 가져오기에 실패합니다.</strong> 공개 URL의 응답, 리디렉션 도착점, 로봇 접근 설정을 먼저 고칩니다. 고친 뒤 같은 주소로 테스트합니다.</li>
+        <li><strong>배포 이후에도 Google이 다른 정본을 선택합니다.</strong> 두 URL의 본문, 사이트맵 등록 주소, 내부 링크가 가리키는 주소를 대조합니다. 대표로 삼을 같은 문서의 주소를 일관되게 연결합니다.</li>
+        <li><strong>배포 후 크롤했고 정본도 맞지만 미색인입니다.</strong> 비슷한 글에 없는 답이 실제 본문에 있는지 확인합니다. 독자가 그 답에 도달할 수 있도록 관련 페이지와 홈의 링크도 살핍니다.</li>
+      </ul>
+      <p>접수 화면을 확인하면 요청 시각을 기록합니다. 실제 색인 칸은 나중에 URL 검사에서 색인된 상태를 확인했을 때 채웁니다. <a href="https://support.google.com/webmasters/answer/12482179">Google 페이지 문제 해결 안내</a></p>
+    </article>
+      <nav class="post-pager" aria-label="글 이동">
       <a class="post-pager__prev" href="field_note-001-1jmu6r5.html">← 월 매출 3000만원의 실제 현금 흐름과 마진 분석</a>
+      <a class="post-pager__index" href="../posts.html">글 목록</a>
       <a class="post-pager__next" href="field_note-002-is4g2s.html">인솔 하나 바뀌었다고 리셀가 40% 날아가는 세상, 난 이미 두 번 당했다 →</a>
     </nav>
     </main>
