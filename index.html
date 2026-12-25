@@ -456,6 +456,7 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
   </ol>
   <p><a href="https://www.osaka-kangokyokai.or.jp/nc/job/">오사카부 나스센터의 구직·상담 안내</a> · <a href="https://www.nurse-center.net/nccs/sp/jb02/jbd0321/">e나스센터의 실제 구인 검색</a></p>
 </div></section>
+<section style="max-width:1100px;margin:0 auto;padding:32px 20px"><h2>크롤 버짓이 낭비되는지는 어떻게 확인하나요?</h2><p>서버 로그에서 검색 봇이 실제로 방문한 경로와 응답 상태를 먼저 보고, 서치콘솔의 크롤 요청·색인 제외 사유와 대조하세요. 중복 파라미터나 끝없이 늘어나는 필터 경로에 봇 방문이 몰리면 그 경로 구조부터 정리해야 합니다. 배포 뒤 확인 순서는 <a href="/posts/field_note-001-n9jz5e.html">배포한 페이지의 마지막 크롤과 색인 확인</a>에서 이어 볼 수 있습니다.</p><table><thead><tr><th>확인 항목</th><th>확인 기준</th></tr></thead><tbody><tr><td>봇 방문 경로</td><td>로그에서 파라미터·필터 경로 비중 확인</td></tr><tr><td>응답 상태</td><td>봇 방문 시 서버 응답과 오류 여부 대조</td></tr><tr><td>색인 현황</td><td>서치콘솔 색인 제외 사유와 대표 URL 일치 여부</td></tr><tr><td>판정 기준</td><td>화면 표시와 봇 저장본을 같은 완료로 세지 않기</td></tr></tbody></table></section>
 </main>
 
  
