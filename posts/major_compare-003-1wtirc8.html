@@ -1,51 +1,8 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>구글 봇이 사이트를 효율적으로 수집하게 만드는 크롤 최적화 방법</title>
-<meta name="description" content="사이트가 무겁다는 것은 단순히 이미지 용량이 크다는 뜻이 아니다. 구글 봇이 당신의 서버를 훑을 때 굳이 들여다보지 않아도 될 자바스크립트 파일이나 불필요한 메타 데이터가 엉켜 있으면 크롤 버짓은 금방 바닥난다.">
-  <link rel="canonical" href="https://nurse-kyujin.online/posts/major_compare-003-1wtirc8.html">
-  <style>
-    body { font-family: sans-serif; line-height: 1.8; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; }
-    h1 { font-family: serif; color: #111; margin-bottom: 0.5em; }
-    h2 { font-size: 1.4em; margin: 1.5em 0 0.5em; color: #222; }
-    h3 { font-size: 1.15em; margin: 1.2em 0 0.4em; color: #444; }
-    p { margin: 0 0 1em; }
-    a { color: #3182ce; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
-  <meta property="og:url" content="https://nurse-kyujin.online/posts/major_compare-003-1wtirc8.html">
-<style data-post-index-reader-style="true">
-div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
-div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
-nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
-nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
-:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
-</style>  <meta property="og:title" content="구글 봇이 사이트를 효율적으로 수집하게 만드는 크롤 최적화 방법">
-  <meta property="og:description" content="사이트가 무겁다는 것은 단순히 이미지 용량이 크다는 뜻이 아니다. 구글 봇이 당신의 서버를 훑을 때 굳이 들여다보지 않아도 될 자바스크립트 파일이나 불필요한 메타 데이터가 엉켜 있으면 크롤 버짓은 금방 바닥난다.">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>글 통합 | 구글봇이 읽은 200과 소프트 404의 차이</title>
+<meta name="description" content="이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다. 구글봇이 읽은 200과 소프트 404의 차이"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://nurse-kyujin.online/posts/major_compare-002-1kt75qb.html"><meta http-equiv="refresh" content="0; url=https://nurse-kyujin.online/posts/major_compare-002-1kt75qb.html">  <meta property="og:url" content="https://nurse-kyujin.online/posts/major_compare-002-1kt75qb.html">
+  <meta property="og:title" content="글 통합 | 구글봇이 읽은 200과 소프트 404의 차이">
+  <meta property="og:description" content="이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다. 구글봇이 읽은 200과 소프트 404의 차이">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nurse-kyujin.online/assets/interior__about__osaka-nurse__1024x1024__df2f4d084f6ba534.png">
   <meta name="twitter:card" content="summary_large_image">
-</head>
-<body>
-  <header>
-    <a href="../index.html">← 목록으로 돌아가기</a>
-  </header>
-  <main>
-      <h1>구글 봇이 사이트를 효율적으로 수집하게 만드는 크롤 최적화 방법</h1>
-      <div class="content">
-        <p>사이트가 무겁다는 것은 단순히 이미지 용량이 크다는 뜻이 아니다. 구글 봇이 당신의 서버를 훑을 때 굳이 들여다보지 않아도 될 자바스크립트 파일이나 불필요한 메타 데이터가 엉켜 있으면 크롤 버짓은 금방 바닥난다. 대부분의 운영자는 서버 로그를 방치하는데, 로그를 까보면 봇이 수천 번씩 같은 페이지를 맴돌거나 404 오류가 발생하는 지점에서 시간을 허비하는 것을 볼 수 있다. 이게 바로 비효율의 핵심이다. 필요 없는 호출을 줄이는 것만으로도 구글 봇은 더 중요한 페이지를 수집할 에너지를 얻는다.</p>
-        <p>특히 페이지 로드 속도를 늦추는 외부 라이브러리 호출은 골칫덩이다. 페이지가 렌더링되기도 전에 수십 개의 스크립트가 로드되면 봇은 계산량을 감당하지 못하고 도중에 인덱싱을 포기한다. 구글의 봇은 무한한 자원을 가진 게 아니다. 특정 호스트에 머무를 수 있는 시간은 엄격하게 제한되어 있다. 그래서 불필요한 렌더링 경로를 제거하고 서버 측에서 미리 렌더링된 결과를 제공하는 방식이 압도적으로 유리하다. 봇을 배려하는 것이 아니라 봇이 효율적으로 당신의 콘텐츠를 긁어갈 수 있도록 길을 닦아두는 작업이다.</p>
-        <p>robots.txt 파일에 대한 맹신도 버려야 한다. 많은 이들이 여기에 모든 것을 차단하면 크롤링이 최적화될 거라 착각하지만, 오히려 중요한 자원까지 막아버려 구글 봇이 페이지의 맥락을 파악하지 못하게 만드는 경우가 허다하다. 봇은 CSS나 자바스크립트가 차단된 페이지를 온전한 웹사이트로 인식하지 않는다. 봇이 당신의 사이트를 어떻게 보고 있는지 판단하려면 구글 서치 콘솔의 URL 검사 도구를 사용해서 렌더링된 텍스트를 확인해야 한다. 화면에는 보이지 않는 텍스트들이 봇의 눈에는 잔뜩 쌓여 있을지도 모를 일이다.</p>
-        <p>주기적으로 서버 로그를 추출해 봇의 방문 빈도와 상태 코드를 대조해 보라. 500번대 에러가 빈번하다면 서버 성능 자체가 봇을 밀어내고 있다는 증거다. 봇은 인내심이 없다. 서버가 응답하지 않거나 느리면 바로 다음 사이트로 이동한다. 크롤 버짓을 낭비하는 것은 인덱싱 우선순위에서 스스로 멀어지는 행위다. 봇이 가장 가볍게 지나갈 수 있는 상태, 즉 최소한의 데이터만 주고받는 환경을 조성하는 데 공을 들여라. 이게 크롤러 케어의 본질이자 정밀 검진의 첫 번째 단계다. 쓸데없는 정보는 버리고 알맹이만 남겨두는 것, 그것이 구글 봇과 원만하게 지내는 유일한 방법이다.</p>
-        <p><a href="https://ko.wikipedia.org/wiki/%EB%85%B8%EB%9E%98%EB%B0%A9" target="_blank" rel="noopener noreferrer">위키백과 노래방 역사</a> · <a href="https://the-massage-hongdae.xyz/faq.html" target="_blank" rel="noopener noreferrer">홍대마사지 정보</a></p>
-      </div>
-        <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="major_compare-003-1fx7br1.html">← 수동 검진과 자동 진단의 차이</a>
-      <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="major_compare-004-1vzpwwt.html">구글 봇의 HTTP 상태 코드 429와 503이 크롤 버짓을 갉아먹는 방식 →</a>
-    </nav>
-    </main>
-</body>
-</html>
+</head><body><main><h1>글을 한곳에 모았습니다</h1><p>이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다.</p><p><a href="https://nurse-kyujin.online/posts/major_compare-002-1kt75qb.html">구글봇이 읽은 200과 소프트 404의 차이</a></p><nav><a href="../posts.html">글 목록</a></nav></main></body></html>

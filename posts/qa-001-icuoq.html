@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<meta name="robots" content="noindex,follow">
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>사이트 트래픽이 떨어질 때 서버 로그를 확인하는 방법</title>
@@ -16,13 +17,7 @@
  a:hover { text-decoration: underline; }
  </style>
   <meta property="og:url" content="https://nurse-kyujin.online/posts/qa-001-icuoq.html">
-<style data-post-index-reader-style="true">
-div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
-div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
-nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
-nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
-:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
-</style>  <meta property="og:title" content="사이트 트래픽이 떨어질 때 서버 로그를 확인하는 방법">
+  <meta property="og:title" content="사이트 트래픽이 떨어질 때 서버 로그를 확인하는 방법">
   <meta property="og:description" content="월 유입 12만이던 사이트가 3개월 만에 4만대로 꺾였을 때, 나는 서치콘솔의 색인 생성 오류 보고서부터 열었다. 거기엔 중복 파라미터 URL이 1,200개 쌓여 있었고, 정작 내가 공들여 만든 핵심 페이지 60%는 색인이 안 되어 있었다.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nurse-kyujin.online/assets/interior__about__osaka-nurse__1024x1024__df2f4d084f6ba534.png">
@@ -49,10 +44,6 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
 <p>그리고 PBN 같은 외부 백링크를 쓸 때도 크롤링 패턴이 바뀌거든. 갑자기 링크가 폭증하면 구글 봇은 네 사이트 중요도를 재평가한다. <a href="https://pbn-builder.xyz/" target="_blank" rel="noopener noreferrer">PBN 빌더 자동 백링크 프로그램 분양</a> 같은 자동화 도구 쓸 때도 이 점 감안해야 해. 한꺼번에 쏟아지면 오히려 의심받아.</p>
 <p>가장 피해야 할 건 "크롤링 문제를 콘텐츠 양으로 덮으려는 시도"야. 페이지 수를 2배로 늘리면 봇이 더 자주 올 거라 착각하지 마. 서버가 느리고 중복 URL이 넘치고 응답 에러가 잦은 상태에서 페이지를 더 만들면, 넌 봇한테 더 많은 쓰레기를 던져주는 셈이야. 결국 봇은 널 외면하고, 네 사이트 존재 자체가 구글한테 잡음이 돼. 그 잡음의 결과는 네 은행 잔고가 가장 먼저 알려줄 테니까.</p>
  </article>
-     <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="qa-001-1ttyyag.html">← 서버 응답 속도와 상태 코드 관리가 중요하다</a>
-      <a class="post-pager__next" href="qa-001-ufpsoh.html">유아용품 리콜 사고의 내막 →</a>
-    </nav>
-    </main>
+ </main>
 </body>
 </html>

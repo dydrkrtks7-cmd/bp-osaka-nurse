@@ -3,8 +3,8 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>크롤 버짓 낭비를 막는 상태 코드 관리 전략</title>
-<meta name="description" content="웹사이트를 운영하다 보면 특정 페이지가 검색 결과에서 갑자기 사라지는 현상을 목격하게 된다. 대개 크롤 버짓이 엉뚱한 곳으로 새고 있다는 증거다. 구글 봇은 매일 당신의 사이트를 방문할 때 정해진 시간만큼만 머문다.">
+ <title>구글봇이 읽은 200과 소프트 404의 차이</title>
+<meta name="description" content="삭제한 글을 열었는데 서버가 200을 반환한다면 화면에 실제 본문이 남아 있는지 확인하세요. 404·410과 이동 응답을 구분하는 점검 예입니다.">
  <link rel="canonical" href="https://nurse-kyujin.online/posts/major_compare-002-1kt75qb.html">
  <style>
  body { font-family: sans-serif; line-height: 1.8; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; }
@@ -15,6 +15,7 @@
  a { color: #3182ce; text-decoration: none; }
  a:hover { text-decoration: underline; }
  </style>
+<style>body{word-break:keep-all;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.35}a{color:#124e8b;text-decoration:underline;text-underline-offset:.2em}table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid #a9b4c5;padding:.6em;vertical-align:top}th:first-child{width:30%}article[data-p3-reader-repair] table{min-width:0}ol,ul{padding-left:1.4em}li{margin-bottom:.8em}</style>
   <meta property="og:url" content="https://nurse-kyujin.online/posts/major_compare-002-1kt75qb.html">
 <style data-post-index-reader-style="true">
 div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
@@ -22,29 +23,35 @@ div[data-post-index-navigation="true"] a { display:inline-flex !important; visib
 nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
 nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
 :where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
-</style>  <meta property="og:title" content="크롤 버짓 낭비를 막는 상태 코드 관리 전략">
-  <meta property="og:description" content="웹사이트를 운영하다 보면 특정 페이지가 검색 결과에서 갑자기 사라지는 현상을 목격하게 된다. 대개 크롤 버짓이 엉뚱한 곳으로 새고 있다는 증거다. 구글 봇은 매일 당신의 사이트를 방문할 때 정해진 시간만큼만 머문다.">
+</style>  <meta property="og:title" content="구글봇이 읽은 200과 소프트 404의 차이">
+  <meta property="og:description" content="삭제한 글을 열었는데 서버가 200을 반환한다면 화면에 실제 본문이 남아 있는지 확인하세요. 404·410과 이동 응답을 구분하는 점검 예입니다.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nurse-kyujin.online/assets/interior__about__osaka-nurse__1024x1024__df2f4d084f6ba534.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
  <header>
- <a href="../posts.html">← 목록으로 돌아가기</a>
+ <a href="../index.html">← 홈으로 돌아가기</a>
  </header>
- <main>
-      <h1>크롤 버짓 낭비를 막는 상태 코드 관리 전략</h1>
-      <div class="content">
-        <p>웹사이트를 운영하다 보면 특정 페이지가 검색 결과에서 갑자기 사라지는 현상을 목격하게 된다. 대개 크롤 버짓이 엉뚱한 곳으로 새고 있다는 증거다. 구글 봇은 매일 당신의 사이트를 방문할 때 정해진 시간만큼만 머문다. 제한된 자원을 비효율적인 경로에 쏟아붓는다면 정작 색인되어야 할 콘텐츠는 뒷전이 된다. 가장 흔한 실수는 의미 없는 리다이렉트 체인을 방치하는 일이다. 삼백 번대 상태 코드인 삼백 일이나 삼백 이가 여러 번 꼬리를 물고 이어지면 봇은 그 길을 끝까지 따라가느라 허비한다. 봇에게 그 시간은 곧 비용이다. 불필요한 경로를 줄이고 일 대 일 대응으로 즉시 목적지에 도달하게 만드는 것이 크롤러 케어의 시작이다.</p>
-        <p>사백 사 에러 페이지 처리도 중요하다. 서버가 응답하는 모든 페이지가 유의미한 콘텐츠를 담고 있을 필요는 없다. 하지만 존재하지 않는 페이지를 요청받았을 때 이를 사백 사 상태 코드로 명확히 반환하지 않고 이천 번대 성공 코드로 속이는 꼼수는 최악이다. 소프트 사백 사라고 부르는 이 오류는 구글 봇에게 혼란을 준다. 존재하지 않는 수만 개의 경로를 유효한 페이지로 오인하게 만들면 크롤러는 의미 없는 데이터 바다를 유영하느라 정작 중요한 신규 게시글을 긁어가지 못한다. 서버 로그를 뜯어보면 의외로 이런 엉뚱한 페이지들이 봇의 방문 목록 상위권을 점령하고 있는 경우가 잦다.</p>
-        <p>데이터 구조를 최적화하려면 엑스 로봇 태그와 로봇 파일의 정교한 조합이 필수다. 검색 결과에 노출할 필요가 없는 관리자 페이지나 검색 결과 페이지는 애초에 접근을 차단해야 한다. 노 인덱스 설정을 제대로 활용하지 않으면 봇은 당신의 사이트 내부 검색 결과까지 전부 색인하려 든다. 이는 명백한 리소스 낭비다. 크롤 버짓은 한정된 자원이므로 꼭 필요한 문서에 집중하도록 유도해야 한다. 로봇 파일에서 허용과 비허용을 구분하는 것은 단순히 개인적인 취향의 영역이 아니라 기술적인 생존 전략이다. 설정 하나가 봇의 탐색 효율을 수십 퍼센트씩 좌우한다.</p>
-        <p>사이트맵을 갱신하는 습관도 잊지 말아야 한다. 사이트맵은 봇에게 던져주는 일종의 지도다. 하지만 지도에 있는 내용이 실제 경로와 다르거나 삭제된 페이지를 가리키고 있다면 신뢰도는 하락한다. 봇이 방문했을 때 사백 사나 오백 번대 오류를 마주하는 일이 반복되면 구글의 신뢰 점수는 깎인다. 결과적으로 사이트 전반의 크롤링 빈도가 줄어들게 된다. 기술적인 오류를 묵인하는 것은 봇을 박대하는 행위나 다름없다. 꼼꼼하게 상태 코드를 점검하고 봇이 길을 잃지 않도록 동선을 최적화하는 것, 이것이 구글 봇의 관심을 붙잡는 가장 확실하고 냉정한 방법이다. 더 이상의 불필요한 리소스 낭비는 사이트의 가치만 떨어뜨릴 뿐이다.</p>
-        <p><a href="https://pbn-builder.xyz/faq.html" target="_blank" rel="noopener noreferrer">작성자의 추천 사이트</a> · <a href="https://ko.wikipedia.org/wiki/%EB%A7%88%EC%BC%80%ED%8C%85" target="_blank" rel="noopener noreferrer">위키백과 마케팅 정의</a></p>
-      </div>
-        <nav class="post-pager" aria-label="글 이동">
+ <main><h1>구글봇이 읽은 200과 소프트 404의 차이</h1><article><p>글을 지웠는데 서버가 200을 돌려준다고요? 먼저 그 주소에 남은 본문을 읽으세요. 제목만 남고 “페이지를 찾을 수 없습니다”가 뜬다면 Google이 소프트 404로 판단할 수 있습니다.</p>
+<h2>주소를 옮긴 글과 삭제한 글 비교</h2>
+<p>게시판에서 예전 안내 글을 정리하는 상황을 가정해 보죠. 똑같이 오래된 주소라도 새 주소에서 같은 내용을 읽을 수 있는지부터 확인합니다.</p>
+<table><thead><tr><th scope="col">현재 상황</th><th scope="col">서버 응답 확인</th></tr></thead><tbody>
+<tr><th scope="row">글을 옮겼다</th><td>이전 주소가 새 주소로 영구 이동한다면 301을 확인합니다. 중간 주소를 여러 번 거치는지 살펴봅니다.</td></tr>
+<tr><th scope="row">글을 삭제했다</th><td>대체할 글이 없다면 404 또는 410을 반환합니다. 삭제 안내 화면도 실제 응답 코드를 확인하세요.</td></tr>
+<tr><th scope="row">글이 남아 있다</th><td>200이더라도 본문이 비어 있다면 스크립트 오류나 차단된 리소스를 확인합니다.</td></tr>
+</tbody></table>
+<p>없는 주소 하나가 404를 반환했다고 사이트 전체의 크롤링이 느려졌다고 볼 수는 없습니다. Google은 429와 서버 오류를 별도로 처리합니다. <a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors?hl=ko">HTTP 응답별 Google 처리 기준</a></p>
+<h2>브라우저에서 무엇을 보나요?</h2>
+<ol><li>개발자 도구의 네트워크 탭을 열고 기록 보존을 켠 뒤 예전 주소를 다시 엽니다.</li>
+<li>문서 요청의 상태 코드를 차례로 읽습니다. 301 뒤의 마지막 200에 원하는 글이 있는지 대조합니다.</li>
+<li>글이 남아 있다면 URL 검사의 실시간 테스트에서 렌더링된 화면을 봅니다. 메뉴와 제목만 있고 본문은 빠졌는지 확인합니다.</li></ol>
+<p>삭제한 주소는 사이트맵에서 빼고, 이동한 글로 연결하는 내부 링크는 최종 주소를 가리키게 고칩니다. <a href="/post3.html">상대 경로가 엉뚱한 주소로 열릴 때</a> · <a href="https://support.google.com/webmasters/answer/9012289?hl=ko">URL 검사 도움말</a></p></article>    <nav class="post-pager" aria-label="글 이동">
       <a class="post-pager__prev" href="major_compare-001-xppxj3.html">← 이미지 맵과 크롤 버짓의 상관관계</a>
-      <a class="post-pager__next" href="major_compare-002-1sl4lo5.html">홍대 음식점 폐업의 원인 →</a>
+      <a class="post-pager__index" href="../posts.html">글 목록</a>
+      <a class="post-pager__next" href="major_compare-004-1vzpwwt.html">구글 봇의 HTTP 상태 코드 429와 503이 크롤 버짓을 갉아먹는 방식 →</a>
     </nav>
     </main>
+<footer><a href="/about.html">사이트 소개</a></footer>
 </body>
 </html>
